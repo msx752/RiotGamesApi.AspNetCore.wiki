@@ -36,7 +36,8 @@ public class HomeController : Controller
 }
 ```
 ```c#
- var rit = await LolApi.NonStaticApi.ChampionMasteryv3.GetChampionMasteriesBySummonerAsync(ServicePlatform.TR1, 466244);
+ var rit = await LolApi.NonStaticApi.ChampionMasteryv3.
+GetChampionMasteriesBySummonerAsync(ServicePlatform.TR1, 466244);
 ```
 - [More Examples](https://github.com/msx752/RiotGamesApi.AspNetCore/tree/master/RiotCaller.Tests)
 - [Sample Project](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Controllers/HomeController.cs)
