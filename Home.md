@@ -35,20 +35,33 @@ public class HomeController : Controller
         }
 }
 ```
-- option 1
+- option 1 
 ```c#
  var rit = await LolApi.NonStaticApi.ChampionMasteryv3.
 GetChampionMasteriesBySummonerAsync(ServicePlatform.TR1, 466244);
 ```
-- option 2 [more](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Tests/CHAMPION_V3.cs)
+- option 2 
 ```c#
-var rit = await new ApiCall()
-                .SelectApi<ChampionListDto>(LolApiName.Platform)
-                .For(LolApiMethodName.Champions)
-                .AddParameter()
+ var rit =LolApi.NonStaticApi.ChampionMasteryv3.
+GetChampionMasteriesBySummoner(ServicePlatform.TR1, 466244);
+```
+- option 3 
+```c#
+ var rit = new ApiCall()
+                .SelectApi<List<ChampionMasteryDto>>(LolApiName.ChampionMastery)
+                .For(LolApiMethodName.ChampionMasteries)
+                .AddParameter(new ApiParameter(LolApiPath.BySummoner, (long)466244))
+                .Build(ServicePlatform.TR1)
+                .Get();
+```
+- option 4
+```c#
+ var rit = await new ApiCall()
+                .SelectApi<List<ChampionMasteryDto>>(LolApiName.ChampionMastery)
+                .For(LolApiMethodName.ChampionMasteries)
+                .AddParameter(new ApiParameter(LolApiPath.BySummoner, (long)466244))
                 .Build(ServicePlatform.TR1)
                 .GetAsync();
 ```
-
-- [More Examples](https://github.com/msx752/RiotGamesApi.AspNetCore/tree/master/RiotCaller.Tests)
+- [More Examples](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Tests/CHAMPION_MASTERY_V3.cs)
 - [Sample Project](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Controllers/HomeController.cs)
