@@ -1,6 +1,6 @@
-Welcome to the RiotGamesApi.AspNetCore wiki!
+## Welcome to the RiotGamesApi.AspNetCore wiki!
 
-# Init
+# Usage
 - ADD **services.AddLeagueOfLegendsApi** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L41) 
 ```c#
             services.AddLeagueOfLegendsApi("your key", (cache) =>
