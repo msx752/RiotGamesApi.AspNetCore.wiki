@@ -40,13 +40,13 @@ public class HomeController : Controller
  var rit = await LolApi.NonStaticApi.ChampionMasteryv3.
 GetChampionMasteriesBySummonerAsync(ServicePlatform.TR1, 466244);
 ```
-- option 2
+- option 2 [more](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Tests/CHAMPION_V3.cs)
 ```c#
 var rit = await new ApiCall()
                 .SelectApi<ChampionListDto>(LolApiName.Platform)
                 .For(LolApiMethodName.Champions)
                 .AddParameter()
-                .Build(PlatformType)
+                .Build(ServicePlatform.TR1)
                 .GetAsync();
 ```
 
