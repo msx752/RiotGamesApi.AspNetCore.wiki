@@ -42,12 +42,12 @@ GetChampionMasteriesBySummonerAsync(ServicePlatform.TR1, 466244);
 ```
 - option 2
 ```c#
-var rit = new ApiCall()
+var rit = await new ApiCall()
                 .SelectApi<ChampionListDto>(LolApiName.Platform)
                 .For(LolApiMethodName.Champions)
                 .AddParameter()
                 .Build(PlatformType)
-                .Get();
+                .GetAsync();
 ```
 
 - [More Examples](https://github.com/msx752/RiotGamesApi.AspNetCore/tree/master/RiotCaller.Tests)
