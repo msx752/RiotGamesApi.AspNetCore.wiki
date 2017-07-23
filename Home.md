@@ -9,8 +9,20 @@
                 cache.StaticApiCacheExpiry = new TimeSpan(1, 0, 0);
                 return cache;
             });
+//OR
+services.AddLeagueOfLegendsApi("your_key",
+            (cache) =>
+            {
+                cache.EnableStaticApiCaching = true;
+                cache.StaticApiCacheExpiry = new TimeSpan(1, 0, 0);
+                return cache;
+            },
+            (rateLimit) =>
+            {
+                return rateLimit.AddSeconds(1, 20).AddMinutes(2, 100);
+            });
 ```
-- OR DEFAULT (CACHE FALSE)
+- OR DEFAULT (Cache False, RateLimiting False)
 ```c#
         services.AddLeagueOfLegendsApi("your key");
 ```
