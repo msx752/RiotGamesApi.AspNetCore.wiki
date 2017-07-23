@@ -93,6 +93,7 @@ GetChampionMasteriesBySummoner(ServicePlatform.TR1, 466244);
 - RateLimiting  Configuration
  - [RateLimit code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L49)
 
+-
 
 - [More Examples](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Tests/CHAMPION_MASTERY_V3.cs)
 - [Sample Project](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Controllers/HomeController.cs)
