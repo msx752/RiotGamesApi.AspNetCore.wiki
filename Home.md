@@ -22,7 +22,7 @@ services.AddLeagueOfLegendsApi("your_key",
                 return rateLimit.AddSeconds(1, 20).AddMinutes(2, 100);
             });
 //OR
-services.AddLeagueOfLegendsApi("RGAPI-a5dcfb69-f59g-4ddb-b407-f56852f359a1",
+services.AddLeagueOfLegendsApi("your key",
             (cache) =>
             {
                 cache.EnableStaticApiCaching = true;
@@ -34,7 +34,7 @@ services.AddLeagueOfLegendsApi("RGAPI-a5dcfb69-f59g-4ddb-b407-f56852f359a1",
                 return rateLimit.AddSeconds(1, 20).AddMinutes(2, 100);
             });
 ```
-- OR DEFAULT (Cache False, RateLimiting False)
+- OR DEFAULT (Cache False)
 ```c#
         services.AddLeagueOfLegendsApi("your key");
 ```
