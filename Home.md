@@ -3,23 +3,12 @@
 # Usage
 - ADD **services.AddLeagueOfLegendsApi** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L42) 
 ```c#
-            services.AddLeagueOfLegendsApi("your key", (cache) =>
-            {
-                cache.EnableStaticApiCaching = true;
-                cache.StaticApiCacheExpiry = new TimeSpan(1, 0, 0);
-                return cache;
-            });
-//OR
 services.AddLeagueOfLegendsApi("your_key",
             (cache) =>
             {
                 cache.EnableStaticApiCaching = true;
                 cache.StaticApiCacheExpiry = new TimeSpan(1, 0, 0);
                 return cache;
-            },
-            (rateLimit) =>
-            {
-                return rateLimit.AddSeconds(1, 20).AddMinutes(2, 100);
             });
 //OR
 services.AddLeagueOfLegendsApi("your key",
@@ -29,16 +18,31 @@ services.AddLeagueOfLegendsApi("your key",
                 cache.StaticApiCacheExpiry = new TimeSpan(1, 0, 0);
                 return cache;
             },
-            (rateLimit) =>
-            {
-                return rateLimit.AddSeconds(1, 20).AddMinutes(2, 100);
-            });
+             (limits) =>
+          {
+              //overrides default values
+              limits.DisableLimiting = false;
+              limits.AddXAppRateLimits(new Dictionary<TimeSpan, int>()
+              {
+                  {new TimeSpan(0, 2, 0), 100 },
+                  {new TimeSpan(0, 0, 1), 20 }
+              });
+
+              limits.AddXMethodRateLimits(new Dictionary<TimeSpan, int>()
+              {
+                  {new TimeSpan(0, 10, 0), 1200000 },
+                  {new TimeSpan(0, 0, 10), 20000 }
+              });
+
+              limits.SetMatchApiXMethodRateLimit(new TimeSpan(0, 0, 10), 500);
+              return limits;
+          }););
 ```
 - OR DEFAULT (Cache False)
 ```c#
         services.AddLeagueOfLegendsApi("your key");
 ```
-- ADD **app.UseRiotGamesApi();** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L82)
+- ADD **app.UseRiotGamesApi();** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L97)
 ```c#
  app.UseRiotGamesApi();
 ```
@@ -89,10 +93,10 @@ GetChampionMasteriesBySummoner(ServicePlatform.TR1, 466244);
 ```
 
 #### Caching Configuration
- - [ApiCache code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L43)
+ - [ApiCache code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L44)
 
 #### RateLimiting  Configuration
- - [RateLimit code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L49)
+ - [RateLimit code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L51)
 
 #### More
 - [Examples](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Tests/RiotGamesApis/CHAMPION_MASTERY_V3.cs)
