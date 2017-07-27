@@ -1,7 +1,7 @@
 ## Welcome to the RiotGamesApi.AspNetCore wiki!
 
 # Usage
-- ADD **services.AddLeagueOfLegendsApi** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L42) 
+- ADD **services.AddLeagueOfLegendsApi** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L43) 
 ```c#
 services.AddLeagueOfLegendsApi("your_key",
             (cache) =>
@@ -42,7 +42,7 @@ services.AddLeagueOfLegendsApi("your key",
 ```c#
         services.AddLeagueOfLegendsApi("your key");
 ```
-- ADD **app.UseRiotGamesApi();** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L97)
+- ADD **app.UseRiotGamesApi();** TO [here](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L109)
 ```c#
  app.UseRiotGamesApi();
 ```
@@ -93,10 +93,10 @@ GetChampionMasteriesBySummoner(ServicePlatform.TR1, 466244);
 ```
 
 #### Caching Configuration
- - [ApiCache code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L44)
+ - [ApiCache code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L45)
 
 #### RateLimiting  Configuration
- - [RateLimit code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L51)
+ - [RateLimit code](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Web/Startup.cs#L60)
 
 #### More
 - [Examples](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/RiotCaller.Tests/RiotGamesApis/CHAMPION_MASTERY_V3.cs)
