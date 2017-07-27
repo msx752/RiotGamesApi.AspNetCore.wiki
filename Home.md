@@ -14,12 +14,25 @@ services.AddLeagueOfLegendsApi("your_key",
 services.AddLeagueOfLegendsApi("your key",
             (cache) =>
             {
-                cache.EnableStaticApiCaching = true;
-                cache.StaticApiCacheExpiry = new TimeSpan(1, 0, 0);
+                
+              //overrides default values
+              cache.EnableStaticApiCaching = true;
+              cache.StaticApiCacheExpiry = new TimeSpan(1, 0, 0);
+
+              //custom caching is activated
+              //working for any api except static-api
+              cache.EnableCustomApiCaching = true;
+              //summoner-profiles are cached for 5sec
+              cache.AddCacheRule(LolUrlType.NonStatic, LolApiName.Summoner, new TimeSpan(0, 0, 5));
+              //
+
                 return cache;
             },
              (limits) =>
           {
+              limits.ClearMatchApiXMethodRateLimit();//removes default value
+              limits.ClearXAppRateLimits();//removes default  value
+              limits.ClearXMethodRateLimits();//removes default value
               //overrides default values
               limits.DisableLimiting = false;
               limits.AddXAppRateLimits(new Dictionary<TimeSpan, int>()
