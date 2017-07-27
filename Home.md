@@ -23,7 +23,8 @@ services.AddLeagueOfLegendsApi("your key",
               //working for any api except static-api
               cache.EnableCustomApiCaching = true;
               //summoner-profiles are cached for 5sec
-              cache.AddCacheRule(LolUrlType.NonStatic, LolApiName.Summoner, new TimeSpan(0, 0, 5));
+              cache.AddCacheRule(LolUrlType.NonStatic, 
+                          LolApiName.Summoner, new TimeSpan(0, 0, 5));
               //
 
                 return cache;
