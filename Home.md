@@ -1,1 +1,1 @@
-# MOVED TO [MAINPAGE](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/README.md)
+# MOVED TO [MAIN PAGE](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/README.md)
