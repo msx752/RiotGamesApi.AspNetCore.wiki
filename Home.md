@@ -1,1 +1,1 @@
-# MOVED TO [MAIN PAGE](https://github.com/msx752/RiotGamesApi.AspNetCore/blob/master/README.md)
+- documentation https://riotgamesapi.readme.io/docs
